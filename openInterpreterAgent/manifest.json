@@ -39,7 +39,10 @@
                 "OI_RUNTIME_AUTO_PREPARE": "true",
                 "OI_PREPARE_PYTHON": "/usr/bin/python3"
             }
-        }
+        },
+        "dev": {},
+        "qa": {},
+        "prod": {}
     },
     "volumes": {
         ".data/openInterpreterAgent": "/data"

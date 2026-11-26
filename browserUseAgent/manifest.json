@@ -36,7 +36,10 @@
                 "BROWSER_USE_TIMEOUT_MS": "120000",
                 "BROWSER_HEADLESS_MODE": "new"
             }
-        }
+        },
+        "dev": {},
+        "qa": {},
+        "prod": {}
     },
     "volumes": {
         ".data/browserUseAgent": "/data"

@@ -163,7 +163,16 @@ function validateManifest(agentDir) {
     if (manifest.enable && !Array.isArray(manifest.enable)) {
         fail(manifestPath, 'enable must be an array');
     }
-    if (manifest.profiles) {
+    if (!manifest.profiles || typeof manifest.profiles !== 'object' || Array.isArray(manifest.profiles)) {
+        fail(manifestPath, 'profiles object is required');
+    } else {
+        for (const name of PLOINKY_PROFILE_NAMES) {
+            if (!Object.hasOwn(manifest.profiles, name)) {
+                fail(manifestPath, `profile ${name} is required; declare default, dev, qa, and prod`);
+            }
+        }
+    }
+    if (manifest.profiles && typeof manifest.profiles === 'object' && !Array.isArray(manifest.profiles)) {
         for (const [name, profile] of Object.entries(manifest.profiles)) {
             if (!PLOINKY_PROFILE_NAMES.has(name)) {
                 fail(manifestPath, `profile ${name} is not selectable by current Ploinky; use default, dev, qa, or prod`);

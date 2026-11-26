@@ -32,7 +32,10 @@
                 "BROWSER_HEADLESS_MODE": "new",
                 "BROWSER_MIN_REQUEST_INTERVAL_MS": "2000"
             }
-        }
+        },
+        "dev": {},
+        "qa": {},
+        "prod": {}
     },
     "volumes": {
         ".data/webSearchAgent": "/data"

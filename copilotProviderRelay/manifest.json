@@ -6,5 +6,11 @@
         "PLOINKY_WORKSPACE_ROOT",
         "PLOINKY_ROUTER_URL",
         "PLOINKY_AGENT_PRINCIPAL"
-    ]
+    ],
+    "profiles": {
+        "default": {},
+        "dev": {},
+        "qa": {},
+        "prod": {}
+    }
 }
